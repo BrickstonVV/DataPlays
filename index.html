@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>999 Plays: Who counts on Spotify?</title>
+  <meta name="description" content="An interactive data story about Spotify's 1,000-stream royalty threshold and the small artists it leaves unpaid.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="app">
+    <!-- SIDEBAR: chapters as a playlist -->
+    <nav class="sidebar" aria-label="Chapters">
+      <div class="brand"><span class="brand-dot" aria-hidden="true"></span> 999 Plays</div>
+      <p class="side-label">Playlist · 10 chapters</p>
+      <ol class="chapters" id="chapterNav">
+        <li><a href="#ch-intro" data-ch="ch-intro"><span class="num">1</span> Intro</a></li>
+        <li><a href="#ch-release" data-ch="ch-release"><span class="num">2</span> Release a track</a></li>
+        <li><a href="#ch-guess" data-ch="ch-guess"><span class="num">3</span> Take a guess</a></li>
+        <li><a href="#ch-pot" data-ch="ch-pot"><span class="num">4</span> The pot</a></li>
+        <li><a href="#ch-dots" data-ch="ch-dots"><span class="num">5</span> 1,000 listens</a></li>
+        <li><a href="#ch-flow" data-ch="ch-flow"><span class="num">6</span> Where it goes</a></li>
+        <li><a href="#ch-side" data-ch="ch-side"><span class="num">7</span> The other side</a></li>
+        <li><a href="#ch-missing" data-ch="ch-missing"><span class="num">8</span> What's missing</a></li>
+        <li><a href="#ch-story" data-ch="ch-story"><span class="num">9</span> My story</a></li>
+        <li><a href="#ch-act" data-ch="ch-act"><span class="num">10</span> Your year, unpaid</a></li>
+      </ol>
+      <p class="side-fine">An IST 343 data story. Not affiliated with Spotify.</p>
+    </nav>
+
+    <main id="main" class="main">
+
+      <!-- 1. INTRO / PLAYLIST HEADER -->
+      <section class="ch header" id="ch-intro" data-title="Intro" aria-labelledby="t-intro">
+        <div class="cover" aria-hidden="true"><span>999</span></div>
+        <div class="header-text">
+          <p class="eyebrow">Data story · Playlist</p>
+          <h1 id="t-intro">999 Plays</h1>
+          <p class="thesis" id="thesis"></p>
+          <p class="meta">10 chapters · about 6 minutes · interactive</p>
+          <div class="header-actions">
+            <a class="play-btn" href="#ch-release" aria-label="Start: release a track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </a>
+            <p class="hint">Press play. You're the artist now.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. RELEASE A TRACK (GAME) -->
+      <section class="ch" id="ch-release" data-title="Release a track" aria-labelledby="t-release">
+        <h2 id="t-release">Release a track</h2>
+        <p class="lead">You just put out your first song. You have <strong>one year</strong> to reach <strong>1,000 streams</strong>. Under that, Spotify's rule says it earns nothing.</p>
+
+        <div class="game" id="game">
+          <div class="game-setup" id="gameSetup">
+            <label for="trackName">Name your track</label>
+            <div class="row">
+              <input id="trackName" type="text" maxlength="40" value="my first track" autocomplete="off">
+              <button class="btn primary" id="releaseBtn">Release it</button>
+            </div>
+          </div>
+
+          <div class="game-board" id="gameBoard" hidden>
+            <div class="track-card">
+              <div class="mini-cover" aria-hidden="true"></div>
+              <div>
+                <p class="track-title" id="gTrack">my first track</p>
+                <p class="track-artist">You</p>
+              </div>
+              <div class="eq" id="gEq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="g-stats">
+              <div><span class="g-label">Week</span><span class="g-val" id="gWeek">0</span><span class="g-sub">/ 52</span></div>
+              <div><span class="g-label">Streams</span><span class="g-val" id="gStreams">0</span><span class="g-sub">/ 1,000</span></div>
+              <div><span class="g-label">Royalties</span><span class="g-val zero" id="gPay">$0.00</span></div>
+            </div>
+
+            <div class="meter" role="progressbar" aria-label="Streams toward 1,000" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="gMeter">
+              <div class="meter-fill" id="gFill"></div>
+              <div class="meter-line" aria-hidden="true"><span>1,000</span></div>
+            </div>
+
+            <p class="boost-label">Promote it yourself:</p>
+            <div class="boosts">
+              <button class="btn boost" data-boost="chat">Send to the group chat <span>+15</span></button>
+              <button class="btn boost" data-boost="mic">Play an open mic <span>+40</span></button>
+              <button class="btn boost" data-boost="playlist">Get on a friend's playlist <span>+120 · once</span></button>
+            </div>
+            <p class="feed" id="gFeed" aria-live="polite"></p>
+          </div>
+
+          <div class="game-result" id="gameResult" hidden aria-live="polite">
+            <p class="result-big" id="gResultBig"></p>
+            <p id="gResultText"></p>
+            <div class="row">
+              <button class="btn" id="againBtn">Try again</button>
+              <a class="btn primary" href="#ch-guess">Next chapter</a>
+            </div>
+          </div>
+        </div>
+        <p class="fine">Simulation. Weekly streams are random and illustrative. The 1,000-stream rule is real (Spotify, since April 2024).</p>
+      </section>
+
+      <!-- 3. GUESS -->
+      <section class="ch" id="ch-guess" data-title="Take a guess" aria-labelledby="t-guess">
+        <h2 id="t-guess">Take a guess</h2>
+        <p class="lead">Out of every 100 tracks on streaming services, how many got <strong>1,000 plays or fewer</strong>?</p>
+        <div class="guess">
+          <div class="grid100" id="grid100" role="img" aria-label="A grid of 100 squares showing your guess, then the real number: 86 in 100."></div>
+          <div class="guess-ctrl">
+            <label for="guessRange">My guess: <strong id="guessVal">30</strong> in 100</label>
+            <input type="range" id="guessRange" min="0" max="100" value="30">
+            <button class="btn primary" id="revealBtn">Reveal</button>
+            <div class="reveal" id="revealBox" hidden aria-live="polite">
+              <p class="big"><span class="accent">86 in 100.</span> <span id="guessDiff"></span></p>
+              <p><strong>Luminate</strong>, an industry data company, found 158.6 million of 184 million tracks across streaming services got 1,000 or fewer plays in 2023: <strong>86.2%</strong>. In 2024 it was about 87% (175.5 million of 202 million).</p>
+              <p>The <strong>Union of Musicians and Allied Workers</strong> put it at <strong>86%</strong> of tracks on Spotify, and called the rule "predatory."</p>
+              <p class="fine">Two sources measuring slightly different things, shown separately.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. THE POT (BEFORE / AFTER) -->
+      <section class="ch" id="ch-pot" data-title="The pot" aria-labelledby="t-pot">
+        <h2 id="t-pot">How the money moves</h2>
+        <p class="lead">Subscription and ad money goes into one pot. Each track gets a share based on its share of plays. Then, in April 2024, Spotify drew a line.</p>
+        <div class="toggle" role="group" aria-label="Before or after the rule">
+          <button class="tog on" id="togBefore" aria-pressed="true">Before April 2024</button>
+          <button class="tog" id="togAfter" aria-pressed="false">After April 2024</button>
+        </div>
+        <div class="pot" id="pot" role="img" aria-label="Ten example tracks with bars for their share of the pot. After the rule, the small tracks' bars drop to zero and the large tracks' bars grow."></div>
+        <p class="pot-caption" id="potCaption">Every track with plays gets a slice, even a tiny one.</p>
+        <p class="fine">Illustration with made-up example tracks, not real data. Bars use a log scale; dollars assume about $0.004 per stream. The rule: tracks need 1,000+ streams in the past 12 months to count toward the royalty pool.</p>
+      </section>
+
+      <!-- 5. 1,000 DOTS -->
+      <section class="dots-section" id="ch-dots" data-title="1,000 listens" aria-labelledby="t-dots">
+        <div class="dots-sticky">
+          <div class="dots-head">
+            <h2 id="t-dots">Every dot is one real listen</h2>
+            <div class="dots-counter">
+              <span><strong id="dotCount">0</strong> / 1,000 plays</span>
+              <span>Paid: <strong id="dotEarn" class="zero">$0.00</strong></span>
+            </div>
+          </div>
+          <div class="dot-grid" id="dotGrid" role="img" aria-label="A grid of 1,000 dots, one per play. 999 are gray, meaning unpaid. Only the 1,000th lights up."></div>
+          <p class="caption" id="dotCaption">Keep scrolling. None of these plays count yet.</p>
+        </div>
+      </section>
+
+      <!-- 6. WHERE IT GOES -->
+      <section class="ch" id="ch-flow" data-title="Where it goes" aria-labelledby="t-flow">
+        <h2 id="t-flow">Where that money goes</h2>
+        <figure class="flow-fig">
+          <svg id="flowSvg" viewBox="0 0 800 360" role="img" aria-labelledby="flowDesc">
+            <desc id="flowDesc">Many thin lines rise from a crowd of small tracks at the bottom and merge into three large tracks at the top, labeled tracks above 1,000 streams.</desc>
+          </svg>
+          <figcaption>Illustration of the flow, not to scale.</figcaption>
+        </figure>
+        <div class="facts">
+          <p><span class="accent-num">99.5%</span>of all streams are of tracks already above 1,000 a year, Spotify says. Those tracks earn more under the rule.</p>
+          <p><span class="accent-num">~$40M</span>a year moves back into the pool for eligible tracks, by Spotify's estimate reported in the music press.</p>
+        </div>
+      </section>
+
+      <!-- 7. THE OTHER SIDE (FLIP CARDS) -->
+      <section class="ch" id="ch-side" data-title="The other side" aria-labelledby="t-side">
+        <h2 id="t-side">The other side</h2>
+        <p class="lead">Spotify has real reasons. Tap each card to see the reason, then the pushback.</p>
+        <div class="flips">
+          <button class="flip" aria-pressed="false">
+            <span class="face front"><span class="tag">Spotify says</span><strong>It fights fraud.</strong> Bots inflate plays on fake tracks to collect royalties; a minimum makes that harder.</span>
+            <span class="face back"><span class="tag">Critics say</span><strong>Real artists pay for it.</strong> The rule hits every small track, not just fake ones. Fraud could be targeted directly.</span>
+          </button>
+          <button class="flip" aria-pressed="false">
+            <span class="face front"><span class="tag">Spotify says</span><strong>It's pennies.</strong> Tracks under 1,000 annual streams averaged about <strong>$0.03 a month</strong>.</span>
+            <span class="face back"><span class="tag">Critics say</span><strong>Pennies add up.</strong> Across millions of tracks, Spotify estimated about $40M a year moved up the chain.</span>
+          </button>
+          <button class="flip" aria-pressed="false">
+            <span class="face front"><span class="tag">Spotify says</span><strong>It never arrived anyway.</strong> Distributors require <strong>$2–$50</strong> before artists can withdraw and charge <strong>$1–$20</strong> per withdrawal.</span>
+            <span class="face back"><span class="tag">Critics say</span><strong>Fix the pipe, not the pay.</strong> If fees blocked the money, the fix was to change how artists get paid, not to stop paying them.</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 8. WHAT'S MISSING -->
+      <section class="ch" id="ch-missing" data-title="What's missing" aria-labelledby="t-missing">
+        <h2 id="t-missing">What we can't see</h2>
+        <figure class="missing-fig">
+          <svg viewBox="0 0 600 320" role="img" aria-labelledby="missDesc">
+            <desc id="missDesc">An empty chart. Vertical axis: artists who lost income. Horizontal axis: genre and country. It contains no data.</desc>
+            <rect x="70" y="20" width="510" height="240" class="miss-frame"/>
+            <line x1="70" y1="260" x2="580" y2="260" class="miss-axis"/>
+            <line x1="70" y1="20" x2="70" y2="260" class="miss-axis"/>
+            <text x="325" y="300" text-anchor="middle" class="miss-label">Genre / Country</text>
+            <text x="30" y="140" text-anchor="middle" class="miss-label" transform="rotate(-90 30 140)">Artists who lost income</text>
+            <text x="325" y="145" text-anchor="middle" class="miss-q">No data published</text>
+          </svg>
+        </figure>
+        <p class="center-text">Spotify doesn't publish who lost income under this rule, or which genres and countries were hit hardest. <strong>This chart is blank because the data isn't public.</strong> The company that drew the line also controls the numbers needed to judge it.</p>
+      </section>
+
+      <!-- 9. MY STORY -->
+      <section class="ch story" id="ch-story" data-title="My story" aria-labelledby="t-story">
+        <h2 id="t-story">From inside the system</h2>
+        <p class="story-text" id="myStory"></p>
+        <p class="fine">One person's experience as a DJ and producer, not everyone's.</p>
+      </section>
+
+      <!-- 10. YOUR YEAR, UNPAID + ACTIONS -->
+      <section class="ch" id="ch-act" data-title="Your year, unpaid" aria-labelledby="t-act">
+        <h2 id="t-act">Your year, unpaid</h2>
+        <p class="lead">Every December, streaming apps celebrate your year. Here's the version they don't make.</p>
+        <button class="btn primary big-btn" id="storyOpen">Play my year in review</button>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>If you make music</h3>
+            <ul id="forMusicians"></ul>
+          </div>
+          <div class="card">
+            <h3>If you listen</h3>
+            <ul id="forListeners"></ul>
+          </div>
+        </div>
+        <p class="closing">A number that looks technical is a decision about who counts.</p>
+      </section>
+
+      <footer class="footer" aria-labelledby="t-src">
+        <h2 id="t-src">Sources &amp; method</h2>
+        <ol class="sources" id="sources"></ol>
+        <h3>How this was made</h3>
+        <p id="methodNote"></p>
+        <h3>AI use</h3>
+        <p id="aiNote"></p>
+        <p class="fine">IST 343 Data in Society · Syracuse University · Fall 2026 · Not affiliated with Spotify.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- NOW-PLAYING BAR -->
+  <div class="nowbar" role="region" aria-label="Story progress">
+    <div class="np-left">
+      <div class="np-cover" aria-hidden="true">999</div>
+      <div class="np-text">
+        <span class="np-title" id="npTitle">Intro</span>
+        <span class="np-sub">999 Plays · chapter <span id="npNum">1</span> of 10</span>
+      </div>
+    </div>
+    <div class="np-center">
+      <div class="np-btns">
+        <button class="icon-btn" id="npPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button class="icon-btn np-play" id="npNext" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="icon-btn" id="npSkip" aria-label="Skip to next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+      </div>
+      <div class="np-progress" aria-hidden="true"><div class="np-fill" id="npFill"></div></div>
+    </div>
+    <div class="np-right">
+      <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Sound effects off. Turn on.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="soundIcon" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- YEAR-IN-REVIEW STORY OVERLAY -->
+  <div class="story-overlay" id="storyOverlay" hidden role="dialog" aria-modal="true" aria-label="Your year in review">
+    <div class="story-bars" id="storyBars"></div>
+    <button class="story-close icon-btn" id="storyClose" aria-label="Close">✕</button>
+    <div class="story-slide" id="storySlide" aria-live="polite"></div>
+    <div class="story-nav">
+      <button class="btn" id="storyBack">Back</button>
+      <button class="btn primary" id="storyNext">Next</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
